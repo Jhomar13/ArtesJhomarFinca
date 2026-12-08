@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArtesJhomar_Ex.ListaCajas"
+             Title="Lista de Cajas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="REGISTRO DE CAJAS"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Id"/>
+            <Entry x:Name="IdEntry"
+                   IsReadOnly="True"
+                   Placeholder="Id automático"/>
+
+            <Label Text="Cliente"/>
+            <Entry x:Name="ClienteEntry"
+                   Placeholder="Ingrese el cliente"/>
+
+            <Label Text="Tipo de caja"/>
+            <Picker x:Name="TipoCajaPicker"
+                    Title="Seleccione QB o HB"/>
+
+            <Label Text="Código de etiqueta"/>
+            <Entry x:Name="CodigoEtiquetaEntry"
+                   Placeholder="Ingrese el código de etiqueta"/>
+
+            <Button Text="Crear Caja"
+                    Clicked="cmdCrear_Clicked"/>
+
+            <Button Text="Leer Cajas"
+                    Clicked="cmdLeer_Clicked"/>
+
+            <Button Text="Actualizar Caja"
+                    Clicked="cmdActualizar_Clicked"/>
+
+            <Button Text="Eliminar Caja"
+                    Clicked="cmdBorrar_Clicked"/>
+
+            <Button Text="Limpiar Campos"
+                    Clicked="cmdLimpiar_Clicked"/>
+
+            <Label Text="CAJAS REGISTRADAS"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,15,0,0"/>
+
+            <CollectionView x:Name="CajasCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="CajasCollectionView_SelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="3">
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="{Binding CodigoEtiqueta}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Cliente,
+                                    StringFormat='Cliente: {0}'}"/>
+
+                                <Label Text="{Binding TipoCaja,
+                                    StringFormat='Tipo: {0}'}"/>
+
+                                <Label Text="{Binding Estado,
+                                    StringFormat='Estado: {0}'}"/>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+            <Button Text="Ver detalle de caja"
+                Clicked="cmdDetalle_Clicked"/>
+            <Button Text="Ver Reporte de Rechazos"
+                Clicked="cmdReporte_Clicked"
+                BackgroundColor="DarkRed"
+                TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

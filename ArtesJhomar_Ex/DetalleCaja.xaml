@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArtesJhomar_Ex.DetalleCaja"
+             Title="Detalle de Caja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="DETALLE DE CAJA"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="CodigoLabel"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="ClienteLabel"
+                   FontSize="16"/>
+
+            <Label x:Name="TipoCajaLabel"
+                   FontSize="16"/>
+
+            <Label x:Name="EstadoLabel"
+                   FontSize="16"/>
+
+            <Label Text="RESUMEN DE EMPAQUE"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,15,0,0"/>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="8">
+
+                <VerticalStackLayout Grid.Column="0"
+                                     BackgroundColor="LightBlue"
+                                     Padding="10">
+                    <Label Text="Bonches"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="BonchesLabel"
+                           Text="0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     BackgroundColor="LightGreen"
+                                     Padding="10">
+                    <Label Text="Tallos"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="TallosLabel"
+                           Text="0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     BackgroundColor="LightYellow"
+                                     Padding="10">
+                    <Label Text="Variedades"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="VariedadesLabel"
+                           Text="0"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <Label x:Name="RechazadosLabel"
+                   Text="Bonches rechazados: 0"
+                   FontAttributes="Bold"/>
+
+            <Label Text="LISTA DE BONCHES"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,15,0,0"/>
+
+            <CollectionView x:Name="BonchesCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="BonchesCollectionView_SelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                                Margin="3"
+                                Stroke="#CCCCCC">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="{Binding VariedadId,
+                                    StringFormat='Variedad ID: {0}'}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Bloque,
+                                    StringFormat='Bloque: {0}'}"/>
+
+                                <Label Text="{Binding Cosechador,
+                                    StringFormat='Cosechador: {0}'}"/>
+
+                                <Label Text="{Binding Tallos,
+                                    StringFormat='Tallos: {0}'}"/>
+
+                                <Label Text="{Binding LongitudCm,
+                                    StringFormat='Longitud: {0} cm'}"/>
+
+                                <Label Text="{Binding Rechazado,
+                                    StringFormat='Rechazado: {0}'}"/>
+
+                                <Label Text="{Binding CausaRechazo,
+                                    StringFormat='Causa: {0}'}"/>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+            <Button Text="Nuevo Bonche"
+                    Clicked="cmdNuevoBonche_Clicked"/>
+
+            <Button Text="Editar Bonche"
+                    Clicked="cmdEditarBonche_Clicked"/>
+
+            <Button Text="Eliminar Bonche"
+                    Clicked="cmdEliminarBonche_Clicked"
+                    BackgroundColor="IndianRed"/>
+            <Button Text="Cerrar Caja"
+                    Clicked="cmdCerrarCaja_Clicked"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"/>
+
+            <Button Text="Reabrir Caja"
+                    Clicked="cmdReabrirCaja_Clicked"
+                    BackgroundColor="DarkOrange"
+                    TextColor="White"/> 
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

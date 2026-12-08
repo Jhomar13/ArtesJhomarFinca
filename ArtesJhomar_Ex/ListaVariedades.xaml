@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArtesJhomar_Ex.ListaVariedades"
+             Title="Catálogo de Variedades">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="CATÁLOGO DE VARIEDADES"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Id"/>
+            <Entry x:Name="IdEntry"
+                   IsReadOnly="True"
+                   Placeholder="Id automático"/>
+
+            <Label Text="Nombre"/>
+            <Entry x:Name="NombreEntry"
+                   Placeholder="Ingrese el nombre de la variedad"/>
+
+            <Label Text="Color"/>
+            <Entry x:Name="ColorEntry"
+                   Placeholder="Ingrese el color"/>
+
+            <Label Text="Longitud mínima (cm)"/>
+            <Entry x:Name="LongitudMinEntry"
+                   Placeholder="Ejemplo: 40"
+                   Keyboard="Numeric"/>
+
+            <Label Text="Longitud máxima (cm)"/>
+            <Entry x:Name="LongitudMaxEntry"
+                   Placeholder="Ejemplo: 80"
+                   Keyboard="Numeric"/>
+
+            <Button Text="Crear Variedad"
+                    Clicked="cmdCrear_Clicked"/>
+
+            <Button Text="Leer Variedades"
+                    Clicked="cmdLeer_Clicked"/>
+
+            <Button Text="Actualizar Variedad"
+                    Clicked="cmdActualizar_Clicked"/>
+
+            <Button Text="Eliminar Variedad"
+                    Clicked="cmdBorrar_Clicked"/>
+
+            <Button Text="Limpiar Campos"
+                    Clicked="cmdLimpiar_Clicked"/>
+            <Button Text="Ver Lista de Cajas"
+                    Clicked="cmdVerCajas_Clicked"/>
+
+            <Label Text="VARIEDADES REGISTRADAS"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,15,0,0"/>
+
+            <CollectionView x:Name="VariedadesCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="VariedadesCollectionView_SelectionChanged">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="3">
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="{Binding Nombre}"
+                                       FontAttributes="Bold"
+                                       FontSize="18"/>
+
+                                <Label Text="{Binding Color,
+                                    StringFormat='Color: {0}'}"/>
+
+                                <Label Text="{Binding LongitudMinCm,
+                                    StringFormat='Longitud mínima: {0} cm'}"/>
+
+                                <Label Text="{Binding LongitudMaxCm,
+                                    StringFormat='Longitud máxima: {0} cm'}"/>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
